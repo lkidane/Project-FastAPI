@@ -24,22 +24,13 @@ def get_menu(category: str | None = Query(None, description="Filter bay chai, sn
     return MenuResponse(count=len(menu_items), items=menu_items)
 
 
-
+#new endpoint with id
 @app.get("/menu/{item_id}", response_model=MenuItem)
 def get_item(item_id: int):
     for item in menu_items:
         if item["id"] == item_id:
             return item
     raise HTTPException(status_code=404, detail=f"Menu item with id: {item_id} not found")
-
-
-
-
-
-
-
-
-
 
 
 
